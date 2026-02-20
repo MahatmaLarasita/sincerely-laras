@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sincerely, Laras</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+</head>
+<body>
+
+    <audio id="bgm" loop>
+        <source src="musik.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="overlay" onclick="startJourney()">
+        <div class="overlay-content">
+            <p class="pre-title" style="color:white; opacity: 0.6;">tap to see something special inside</p>
+            <h1 class="name-hero" style="font-size: clamp(2rem, 5vw, 3rem);">sincerely, Laras.</h1>
+        </div>
+    </div>
+
+    <div class="swiper mySwiper">
+        <div class="swiper-wrapper">
+            
+            <div class="swiper-slide">
+                <div class="center-content">
+                    <p class="pre-title">dedicated to</p>
+                    <h1 class="name-hero">Made <br> Mahatmaditha <br> Kamajaya</h1>
+                    <div class="hint">swipe left to start ></div>
+                </div>
+            </div>
+
+            <div class="swiper-slide">
+                <div class="center-content">
+                    <p class="quote-bold">"In every version of my life,"</p>
+                    <p class="text-thin">"I'd always find my way back to you."</p>
+                    <span class="small-tag">— Laras</span>
+                </div>
+            </div>
+
+            <div class="swiper-slide">
+                <div class="page-split">
+                    <div class="img-frame"><img src="foto1.jpg"></div>
+                    <div class="text-side">
+                        <h2 id="days-count">0</h2>
+                        <p class="text-thin">hari sudah kita lalui bersama, ga nyangka yaa bisa sejauh ini :)</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="swiper-slide">
+                <div class="center-content">
+                    <p class="quote-bold">"You are my safe place,"</p>
+                    <p class="text-thin">I feel complete with you.</p>
+                </div>
+            </div>
+
+            <div class="swiper-slide">
+                <div class="page-split inv">
+                    <div class="img-frame"><img src="foto2.jpg"></div>
+                    <div class="text-side">
+                        <p class="quote-serif-bold">"I'm grateful for the way you make me feel like I truly matter."</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="swiper-slide">
+                <div class="center-content">
+                    <p class="quote-bold">"Kita usahakan rumah itu,"</p>
+                    <p class="text-thin">"Usahanya, susah-senangnya, kita nikmatin bareng-bareng."</p>
+                </div>
+            </div>
+
+            <div class="swiper-slide">
+                <div class="center-content">
+                    <div id="typewriter" class="type-text"></div>
+                </div>
+            </div>
+
+            <div class="swiper-slide">
+                <div class="page-split">
+                    <div class="img-frame"><img src="foto3.jpg"></div>
+                    <div class="text-side">
+                        <p class="quote-serif-bold">"You are the best thing that ever happened to me."</p>
+                        <p class="text-thin">I'm proud to be your girl!</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="swiper-slide">
+                <div class="page-split inv">
+                    <div class="img-frame"><img src="foto6.jpg"></div>
+                    <div class="text-side">
+                        <p class="text-thin" style="margin-bottom:10px">"I appreciate everything you do for us."</p>
+                        <h3 class="serif-bold">Terima kasih sudah bertahan sejauh ini, Sayang.</h3>
+                        <p class="initials">— with love, Laras</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script>
+        let swiper;
+        const longText = "Mungkin dunia seringkali berisik dan melelahkan buat sayang, tapi aku mau sayang tau kalau di sini, ada aku yang selalu jadi tempat sayang pulang. Maaf aku belum bisa jadi tempat yang sempurna buat kamu, but I always try my best for you. Terima kasih sudah mengizinkan aku jadi bagian dari perjalanan hidupmu, membagi tawa dan air mata, serta mengusahakan segalanya bareng aku. Yuk, kita tepati janji-janji kecil kita satu per satu sampai hari tua nanti.";
+
+        function startJourney() {
+            document.getElementById('overlay').style.opacity = '0';
+            setTimeout(() => { document.getElementById('overlay').style.display = 'none'; }, 1000);
+            document.getElementById("bgm").play();
+            
+            swiper = new Swiper(".mySwiper", {
+                effect: "fade",
+                fadeEffect: { crossFade: true },
+                on: {
+                    slideChange: function () {
+                        if (this.activeIndex === 6) typeEffect();
+                    }
+                }
+            });
+            updateCounter();
+        }
+
+        function typeEffect() {
+            let i = 0;
+            const target = document.getElementById("typewriter");
+            if (target.innerHTML !== "") return;
+            function typing() {
+                if (i < longText.length) {
+                    target.innerHTML += longText.charAt(i);
+                    i++;
+                    setTimeout(typing, 40);
+                }
+            }
+            typing();
+        }
+
+        function updateCounter() {
+            const startDate = new Date("2025-11-17"); // Sesuaikan tanggal jadianmu
+            const today = new Date();
+            const diff = Math.floor((today - startDate) / (1000 * 60 * 60 * 24));
+            document.getElementById("days-count").innerText = diff;
+        }
+    </script>
+</body>
+</html>

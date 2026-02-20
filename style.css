@@ -1,0 +1,208 @@
+:root { 
+    --bg: #070707; 
+    --white: #ffffff; 
+    --gray: #888888; 
+}
+
+* { 
+    margin: 0; 
+    padding: 0; 
+    box-sizing: border-box; 
+}
+
+body { 
+    background-color: var(--bg); 
+    color: var(--white); 
+    font-family: 'Plus Jakarta Sans', sans-serif; 
+    height: 100vh; 
+    width: 100vw; 
+    overflow: hidden; 
+}
+
+/* Base Swiper Slide */
+.swiper-slide {
+    display: flex; 
+    justify-content: center; 
+    align-items: center; 
+    width: 100%;
+    height: 100vh; /* Memastikan slide setinggi layar penuh */
+}
+
+/* Overlay / Opening Screen */
+#overlay {
+    position: fixed; 
+    top: 0; 
+    left: 0; 
+    width: 100%; 
+    height: 100%;
+    background: #000; 
+    z-index: 9999; 
+    display: flex; 
+    justify-content: center; 
+    align-items: center; 
+    cursor: pointer; 
+    transition: 1.5s ease;
+}
+
+/* 1. SLIDE TEKS SAJA (Centering Sempurna) */
+.center-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* Menarik ke tengah vertikal */
+    align-items: center;     /* Menarik ke tengah horizontal */
+    text-align: center;
+    width: 100%;
+    max-width: 800px;
+    height: 100vh;           /* Mengisi layar penuh agar presisi di tengah */
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* 2. LAYOUT FOTO + TEKS (Centering Sempurna) */
+.page-split {
+    display: flex;
+    flex-direction: column;  /* Default HP: Atas-Bawah */
+    width: 90%;
+    max-width: 1100px;
+    height: 100vh;           /* Paksa setinggi layar agar konten di tengah */
+    align-items: center; 
+    justify-content: center; /* Menarik foto & teks ke tengah layar */
+    gap: 30px;
+    margin: 0 auto;
+}
+
+/* FRAME PUTIH TIPIS + SQUARE (FEED IG) */
+.img-frame {
+    width: 100%;
+    max-width: 450px;        /* Ukuran ideal feed IG di mobile */
+    aspect-ratio: 1 / 1;     /* Memaksa foto jadi kotak sempurna */
+    background: #ffffff;     /* Warna Putih murni */
+    padding: 8px;            /* Frame putih tipis */
+    border-radius: 4px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    flex-shrink: 0;          /* Mencegah gambar gepeng */
+}
+
+.img-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 80%; /* Wajah Made sesuai temuanmu */
+    border-radius: 2px;
+}
+
+.text-side {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+/* 3. TYPOGRAPHY: TEBAL & PUTIH TIPIS */
+/* Judul / Nama (Tebal) */
+.name-hero { 
+    font-weight: 800; 
+    font-size: clamp(2.5rem, 8vw, 5rem); 
+    line-height: 0.9; 
+    margin-bottom: 20px; 
+}
+
+/* Sub-judul (Putih Tipis) */
+.pre-title { 
+    font-weight: 300; 
+    font-size: 0.8rem; 
+    letter-spacing: 5px; 
+    color: var(--gray); 
+    text-transform: uppercase; 
+    margin-bottom: 10px; 
+}
+
+.quote-bold { 
+    font-weight: 800; 
+    font-size: clamp(1.8rem, 5vw, 2.5rem); 
+    line-height: 1.2; 
+}
+
+.text-thin { 
+    font-weight: 300; 
+    font-size: 1rem; 
+    color: #ccc; 
+    margin-top: 10px; 
+    letter-spacing: 0.5px; 
+}
+
+#days-count { 
+    font-weight: 800; 
+    font-size: clamp(4rem, 15vw, 7rem); 
+    margin-bottom: 5px; 
+}
+
+.quote-serif-bold { 
+    font-family: 'Instrument Serif', serif; 
+    font-style: italic; 
+    font-size: clamp(1.6rem, 4vw, 2.2rem); 
+    line-height: 1.2; 
+}
+
+.serif-bold { 
+    font-family: 'Instrument Serif', serif; 
+    font-style: italic; 
+    font-size: clamp(1.8rem, 5vw, 2.6rem); 
+    line-height: 1.1; 
+}
+
+.type-text { 
+    font-weight: 300; 
+    font-size: 1.1rem; 
+    line-height: 1.8; 
+    color: #ccc; 
+    max-width: 500px; 
+    padding: 20px; 
+}
+
+/* 4. BREAKPOINT UNTUK LAPTOP / DESKTOP */
+@media (min-width: 1025px) {
+    .page-split {
+        flex-direction: row; 
+        gap: 80px;           
+    }
+    
+    .page-split.inv { 
+        flex-direction: row-reverse; 
+    }
+    
+    .text-side { 
+        align-items: flex-start; 
+        text-align: left; 
+    }
+    
+    .img-frame { 
+        max-width: 500px; 
+    }
+}
+
+/* Footer elements */
+.small-tag { 
+    margin-top: 20px; 
+    font-weight: 300; 
+    font-size: 0.7rem; 
+    letter-spacing: 3px; 
+    color: #444; 
+}
+
+.initials { 
+    margin-top: 30px; 
+    font-weight: 300; 
+    font-size: 0.8rem; 
+    letter-spacing: 4px; 
+    opacity: 0.5; 
+}
+
+.hint { 
+    margin-top: 40px; 
+    font-weight: 300; 
+    font-size: 0.7rem; 
+    opacity: 0.3; 
+    letter-spacing: 2px; 
+}
